@@ -3779,3 +3779,38 @@ Date,Symbol,Name,Price,Prev Close,Change %
 01/12/2026,UEC,Uranium Energy Corp.,6.39,6.18,0.033981
 01/12/2026,UNH,UnitedHealth Group Incorporated,350.6,355.13,-0.012756
 01/12/2026,V,Visa Inc.,424.97,428.75,-0.008816
+02/12/2026,AAPL,Apple Inc.,350.95,351.19,-0.000683
+02/12/2026,ABBV,AbbVie Inc.,286.2,284.83,0.00481
+02/12/2026,AMD,"Advanced Micro Devices, Inc.",457.75,463.7,-0.012832
+02/12/2026,AMZN,"Amazon.com, Inc.",262.47,262.48,-3.8e-05
+02/12/2026,ANET,"Arista Networks, Inc.",198.88,195.71,0.016197
+02/12/2026,ASML,ASML Holding N.V. - New York Re,1311.45,1332.5,-0.015797
+02/12/2026,ASTS,"AST SpaceMobile, Inc.",30.13,29.55,0.019628
+02/12/2026,BABA,Alibaba Group Holding Limited,88.24,88.55,-0.003501
+02/12/2026,BRK.B,Berkshire Hathaway Inc. New,575.96,573.72,0.003904
+02/12/2026,BRLT,"Brilliant Earth Group, Inc.",1.15,1.14,0.008772
+02/12/2026,CCJ,Cameco Corporation,67.22,66.53,0.010371
+02/12/2026,ENS,EnerSys,136.1,136.02,0.000588
+02/12/2026,GOOGL,Alphabet Inc.,291.63,299.98,-0.027835
+02/12/2026,INTC,Intel Corporation,60.5,62.54,-0.032619
+02/12/2026,IONQ,"IonQ, Inc.",28.79,27.89,0.03227
+02/12/2026,KO,Coca-Cola Company (The),94.58,93.98,0.006384
+02/12/2026,MELI,"MercadoLibre, Inc.",1524.04,1551.04,-0.017408
+02/12/2026,META,"Meta Platforms, Inc.",646.3,647.97,-0.002577
+02/12/2026,MRVL,"Marvell Technology, Inc.",153.92,153.67,0.001627
+02/12/2026,MSFT,Microsoft Corporation,476.54,475.46,0.002271
+02/12/2026,NBIS,Nebius Group N.V.,102.32,103.64,-0.012736
+02/12/2026,NVDA,NVIDIA Corporation,151.72,156.42,-0.030047
+02/12/2026,O,Realty Income Corporation,59.34,58.78,0.009527
+02/12/2026,OKLO,Oklo Inc.,22.68,23.06,-0.016479
+02/12/2026,PEP,"Pepsico, Inc.",141.37,141.28,0.000637
+02/12/2026,PLTR,Palantir Technologies Inc.,183.84,180.55,0.018222
+02/12/2026,QBTS,D-Wave Quantum Inc.,9.38,8.8,0.065909
+02/12/2026,RGTI,"Rigetti Computing, Inc.",10.36,9.92,0.044355
+02/12/2026,SMR,NuScale Power Corporation,3.84,3.85,-0.002597
+02/12/2026,SOFI,"SoFi Technologies, Inc.",13.78,13.85,-0.005054
+02/12/2026,TSLA,"Tesla, Inc.",424.59,424.46,0.000306
+02/12/2026,TSM,Taiwan Semiconductor Manufactur,370.61,378.32,-0.02038
+02/12/2026,UEC,Uranium Energy Corp.,6.38,6.39,-0.001565
+02/12/2026,UNH,UnitedHealth Group Incorporated,359.25,350.6,0.024672
+02/12/2026,V,Visa Inc.,433.11,424.97,0.019154
