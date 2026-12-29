@@ -3539,6 +3539,7 @@ Date,Symbol,Name,Price,Prev Close,Change %
 20/11/2026,AMD,"Advanced Micro Devices, Inc.",424.39,489.19,-0.132464
 20/11/2026,AMZN,"Amazon.com, Inc.",246.82,257.37,-0.040992
 20/11/2026,ANET,"Arista Networks, Inc.",167.62,189.59,-0.115882
+20/11/2026,ANT,"Anthropic, PBC",88.91,97.17,-0.085006
 20/11/2026,ASML,ASML Holding N.V. - New York Re,1266.22,1356.2,-0.066347
 20/11/2026,ASTS,"AST SpaceMobile, Inc.",23.27,25.55,-0.089237
 20/11/2026,BABA,Alibaba Group Holding Limited,81.08,83.31,-0.026767
@@ -3574,6 +3575,7 @@ Date,Symbol,Name,Price,Prev Close,Change %
 23/11/2026,AMD,"Advanced Micro Devices, Inc.",453.46,424.39,0.068498
 23/11/2026,AMZN,"Amazon.com, Inc.",255.39,246.82,0.034722
 23/11/2026,ANET,"Arista Networks, Inc.",178.31,167.62,0.063775
+23/11/2026,ANT,"Anthropic, PBC",87.64,88.91,-0.014284
 23/11/2026,ASML,ASML Holding N.V. - New York Re,1383.78,1266.22,0.092843
 23/11/2026,ASTS,"AST SpaceMobile, Inc.",25.67,23.27,0.103137
 23/11/2026,BABA,Alibaba Group Holding Limited,86.04,81.08,0.061174
@@ -3609,6 +3611,7 @@ Date,Symbol,Name,Price,Prev Close,Change %
 24/11/2026,AMD,"Advanced Micro Devices, Inc.",413.27,453.46,-0.08863
 24/11/2026,AMZN,"Amazon.com, Inc.",252.29,255.39,-0.012138
 24/11/2026,ANET,"Arista Networks, Inc.",168.56,178.31,-0.05468
+24/11/2026,ANT,"Anthropic, PBC",81.91,87.64,-0.065381
 24/11/2026,ASML,ASML Holding N.V. - New York Re,1336.0601,1383.78,-0.034485
 24/11/2026,ASTS,"AST SpaceMobile, Inc.",23.6,25.67,-0.080639
 24/11/2026,BABA,Alibaba Group Holding Limited,84.86,86.04,-0.013715
@@ -3644,6 +3647,7 @@ Date,Symbol,Name,Price,Prev Close,Change %
 25/11/2026,AMD,"Advanced Micro Devices, Inc.",406.03,413.27,-0.017519
 25/11/2026,AMZN,"Amazon.com, Inc.",244.43,252.29,-0.031155
 25/11/2026,ANET,"Arista Networks, Inc.",163.99,168.56,-0.027112
+25/11/2026,ANT,"Anthropic, PBC",82.79,81.91,0.010743
 25/11/2026,ASML,ASML Holding N.V. - New York Re,1303.08,1336.0601,-0.024685
 25/11/2026,ASTS,"AST SpaceMobile, Inc.",26.02,23.6,0.102542
 25/11/2026,BABA,Alibaba Group Holding Limited,86.26,84.86,0.016498
@@ -3679,6 +3683,7 @@ Date,Symbol,Name,Price,Prev Close,Change %
 27/11/2026,AMD,"Advanced Micro Devices, Inc.",424.54,406.03,0.045588
 27/11/2026,AMZN,"Amazon.com, Inc.",254.12,244.43,0.039643
 27/11/2026,ANET,"Arista Networks, Inc.",174.73,163.99,0.065492
+27/11/2026,ANT,"Anthropic, PBC",91.88,82.79,0.109796
 27/11/2026,ASML,ASML Holding N.V. - New York Re,1325.8199,1303.08,0.017451
 27/11/2026,ASTS,"AST SpaceMobile, Inc.",26.85,26.02,0.031899
 27/11/2026,BABA,Alibaba Group Holding Limited,89.68,86.26,0.039648
@@ -3714,6 +3719,7 @@ Date,Symbol,Name,Price,Prev Close,Change %
 30/11/2026,AMD,"Advanced Micro Devices, Inc.",427.78,424.54,0.007632
 30/11/2026,AMZN,"Amazon.com, Inc.",258.74,254.12,0.01818
 30/11/2026,ANET,"Arista Networks, Inc.",182.13,174.73,0.042351
+30/11/2026,ANT,"Anthropic, PBC",106.45,91.88,0.158576
 30/11/2026,ASML,ASML Holding N.V. - New York Re,1316.13,1325.8199,-0.007309
 30/11/2026,ASTS,"AST SpaceMobile, Inc.",28.59,26.85,0.064804
 30/11/2026,BABA,Alibaba Group Holding Limited,88.03,89.68,-0.018399
@@ -3749,6 +3755,7 @@ Date,Symbol,Name,Price,Prev Close,Change %
 01/12/2026,AMD,"Advanced Micro Devices, Inc.",463.7,427.78,0.083968
 01/12/2026,AMZN,"Amazon.com, Inc.",262.48,258.74,0.014455
 01/12/2026,ANET,"Arista Networks, Inc.",195.71,182.13,0.074562
+01/12/2026,ANT,"Anthropic, PBC",110.76,106.45,0.040488
 01/12/2026,ASML,ASML Holding N.V. - New York Re,1332.5,1316.13,0.012438
 01/12/2026,ASTS,"AST SpaceMobile, Inc.",29.55,28.59,0.033578
 01/12/2026,BABA,Alibaba Group Holding Limited,88.55,88.03,0.005907
@@ -3784,6 +3791,7 @@ Date,Symbol,Name,Price,Prev Close,Change %
 02/12/2026,AMD,"Advanced Micro Devices, Inc.",457.75,463.7,-0.012832
 02/12/2026,AMZN,"Amazon.com, Inc.",262.47,262.48,-3.8e-05
 02/12/2026,ANET,"Arista Networks, Inc.",198.88,195.71,0.016197
+02/12/2026,ANT,"Anthropic, PBC",111.78,110.76,0.009209
 02/12/2026,ASML,ASML Holding N.V. - New York Re,1311.45,1332.5,-0.015797
 02/12/2026,ASTS,"AST SpaceMobile, Inc.",30.13,29.55,0.019628
 02/12/2026,BABA,Alibaba Group Holding Limited,88.24,88.55,-0.003501
@@ -3819,6 +3827,7 @@ Date,Symbol,Name,Price,Prev Close,Change %
 03/12/2026,AMD,"Advanced Micro Devices, Inc.",490.43,457.75,0.071393
 03/12/2026,AMZN,"Amazon.com, Inc.",258.78,262.47,-0.014059
 03/12/2026,ANET,"Arista Networks, Inc.",201.15,198.88,0.011414
+03/12/2026,ANT,"Anthropic, PBC",121.04,111.78,0.082841
 03/12/2026,ASML,ASML Holding N.V. - New York Re,1368.22,1311.45,0.043288
 03/12/2026,ASTS,"AST SpaceMobile, Inc.",30.39,30.13,0.008629
 03/12/2026,BABA,Alibaba Group Holding Limited,87.26,88.24,-0.011106
@@ -3854,6 +3863,7 @@ Date,Symbol,Name,Price,Prev Close,Change %
 04/12/2026,AMD,"Advanced Micro Devices, Inc.",451.14,490.43,-0.080113
 04/12/2026,AMZN,"Amazon.com, Inc.",254.52,258.78,-0.016462
 04/12/2026,ANET,"Arista Networks, Inc.",196.05,201.15,-0.025354
+04/12/2026,ANT,"Anthropic, PBC",126.0,121.04,0.040978
 04/12/2026,ASML,ASML Holding N.V. - New York Re,1323.35,1368.22,-0.032794
 04/12/2026,ASTS,"AST SpaceMobile, Inc.",27.94,30.39,-0.080619
 04/12/2026,BABA,Alibaba Group Holding Limited,85.38,87.26,-0.021545
@@ -3889,6 +3899,7 @@ Date,Symbol,Name,Price,Prev Close,Change %
 07/12/2026,AMD,"Advanced Micro Devices, Inc.",428.69,451.14,-0.049763
 07/12/2026,AMZN,"Amazon.com, Inc.",255.26,254.52,0.002907
 07/12/2026,ANET,"Arista Networks, Inc.",191.2,196.05,-0.024739
+07/12/2026,ANT,"Anthropic, PBC",115.68,126.0,-0.081905
 07/12/2026,ASML,ASML Holding N.V. - New York Re,1333.5699,1323.35,0.007723
 07/12/2026,ASTS,"AST SpaceMobile, Inc.",26.89,27.94,-0.037581
 07/12/2026,BABA,Alibaba Group Holding Limited,86.44,85.38,0.012415
@@ -3924,6 +3935,7 @@ Date,Symbol,Name,Price,Prev Close,Change %
 08/12/2026,AMD,"Advanced Micro Devices, Inc.",423.245,428.69,-0.012701
 08/12/2026,AMZN,"Amazon.com, Inc.",259.6,255.26,0.017002
 08/12/2026,ANET,"Arista Networks, Inc.",196.4375,191.2,0.027393
+08/12/2026,ANT,"Anthropic, PBC",116.8,115.68,0.009682
 08/12/2026,ASML,ASML Holding N.V. - New York Re,1339.78,1333.5699,0.004657
 08/12/2026,ASTS,"AST SpaceMobile, Inc.",26.415,26.89,-0.017665
 08/12/2026,BABA,Alibaba Group Holding Limited,87.375,86.44,0.010817
@@ -3959,6 +3971,7 @@ Date,Symbol,Name,Price,Prev Close,Change %
 09/12/2026,AMD,"Advanced Micro Devices, Inc.",433.5792,418.96,0.034894
 09/12/2026,AMZN,"Amazon.com, Inc.",258.555,259.43,-0.003373
 09/12/2026,ANET,"Arista Networks, Inc.",195.855,193.62,0.011543
+09/12/2026,ANT,"Anthropic, PBC",118.47,116.8,0.014298
 09/12/2026,ASML,ASML Holding N.V. - New York Re,1309.5,1329.5699,-0.015095
 09/12/2026,ASTS,"AST SpaceMobile, Inc.",26.26,27.18,-0.033848
 09/12/2026,BABA,Alibaba Group Holding Limited,87.38,86.95,0.004945
@@ -3994,6 +4007,7 @@ Date,Symbol,Name,Price,Prev Close,Change %
 10/12/2026,AMD,"Advanced Micro Devices, Inc.",412.66,437.85,-0.057531
 10/12/2026,AMZN,"Amazon.com, Inc.",250.035,257.55,-0.029179
 10/12/2026,ANET,"Arista Networks, Inc.",189.14,195.0,-0.030051
+10/12/2026,ANT,"Anthropic, PBC",116.2,118.47,-0.019161
 10/12/2026,ASML,ASML Holding N.V. - New York Re,1257.375,1309.24,-0.039615
 10/12/2026,ASTS,"AST SpaceMobile, Inc.",24.64,26.92,-0.084695
 10/12/2026,BABA,Alibaba Group Holding Limited,85.415,87.55,-0.024386
@@ -4029,6 +4043,7 @@ Date,Symbol,Name,Price,Prev Close,Change %
 11/12/2026,AMD,"Advanced Micro Devices, Inc.",415.57,407.45,0.019929
 11/12/2026,AMZN,"Amazon.com, Inc.",252.14,249.89,0.009004
 11/12/2026,ANET,"Arista Networks, Inc.",188.5,188.07,0.002286
+11/12/2026,ANT,"Anthropic, PBC",121.64,116.2,0.046816
 11/12/2026,ASML,ASML Holding N.V. - New York Re,1302.3101,1247.01,0.044346
 11/12/2026,ASTS,"AST SpaceMobile, Inc.",23.795,24.93,-0.045527
 11/12/2026,BABA,Alibaba Group Holding Limited,87.42,85.29,0.024974
@@ -4064,6 +4079,7 @@ Date,Symbol,Name,Price,Prev Close,Change %
 14/12/2026,AMD,"Advanced Micro Devices, Inc.",408.5,420.28,-0.028029
 14/12/2026,AMZN,"Amazon.com, Inc.",253.28,252.39,0.003526
 14/12/2026,ANET,"Arista Networks, Inc.",189.23,189.56,-0.001741
+14/12/2026,ANT,"Anthropic, PBC",123.21,121.64,0.012907
 14/12/2026,ASML,ASML Holding N.V. - New York Re,1271.5699,1313.11,-0.031635
 14/12/2026,ASTS,"AST SpaceMobile, Inc.",23.43,23.91,-0.020075
 14/12/2026,BABA,Alibaba Group Holding Limited,85.35,87.22,-0.02144
@@ -4099,6 +4115,7 @@ Date,Symbol,Name,Price,Prev Close,Change %
 15/12/2026,AMD,"Advanced Micro Devices, Inc.",415.79,408.5,0.017846
 15/12/2026,AMZN,"Amazon.com, Inc.",250.87,253.28,-0.009515
 15/12/2026,ANET,"Arista Networks, Inc.",190.48,189.23,0.006606
+15/12/2026,ANT,"Anthropic, PBC",129.22,123.21,0.048779
 15/12/2026,ASML,ASML Holding N.V. - New York Re,1271.99,1271.5699,0.00033
 15/12/2026,ASTS,"AST SpaceMobile, Inc.",22.98,23.43,-0.019206
 15/12/2026,BABA,Alibaba Group Holding Limited,82.9,85.35,-0.028705
@@ -4134,6 +4151,7 @@ Date,Symbol,Name,Price,Prev Close,Change %
 16/12/2026,AMD,"Advanced Micro Devices, Inc.",431.575,415.79,0.037964
 16/12/2026,AMZN,"Amazon.com, Inc.",247.17,250.87,-0.014749
 16/12/2026,ANET,"Arista Networks, Inc.",195.06,190.48,0.024045
+16/12/2026,ANT,"Anthropic, PBC",131.4,129.22,0.01687
 16/12/2026,ASML,ASML Holding N.V. - New York Re,1330.59,1271.99,0.04607
 16/12/2026,ASTS,"AST SpaceMobile, Inc.",22.49,22.98,-0.021323
 16/12/2026,BABA,Alibaba Group Holding Limited,83.2977,82.9,0.004797
@@ -4169,6 +4187,7 @@ Date,Symbol,Name,Price,Prev Close,Change %
 17/12/2026,AMD,"Advanced Micro Devices, Inc.",507.18,454.45,0.11603
 17/12/2026,AMZN,"Amazon.com, Inc.",259.43,250.29,0.036518
 17/12/2026,ANET,"Arista Networks, Inc.",219.67,204.11,0.076233
+17/12/2026,ANT,"Anthropic, PBC",137.5,131.4,0.046423
 17/12/2026,ASML,ASML Holding N.V. - New York Re,1396.2,1329.46,0.050201
 17/12/2026,ASTS,"AST SpaceMobile, Inc.",25.96,23.02,0.127715
 17/12/2026,BABA,Alibaba Group Holding Limited,83.58,82.92,0.007959
@@ -4204,6 +4223,7 @@ Date,Symbol,Name,Price,Prev Close,Change %
 18/12/2026,AMD,"Advanced Micro Devices, Inc.",512.84,507.18,0.01116
 18/12/2026,AMZN,"Amazon.com, Inc.",264.38,259.43,0.01908
 18/12/2026,ANET,"Arista Networks, Inc.",226.2,219.67,0.029726
+18/12/2026,ANT,"Anthropic, PBC",155.07,137.5,0.127782
 18/12/2026,ASML,ASML Holding N.V. - New York Re,1434.4301,1396.2,0.027382
 18/12/2026,ASTS,"AST SpaceMobile, Inc.",28.12,25.96,0.083205
 18/12/2026,BABA,Alibaba Group Holding Limited,83.64,83.58,0.000718
@@ -4239,6 +4259,7 @@ Date,Symbol,Name,Price,Prev Close,Change %
 21/12/2026,AMD,"Advanced Micro Devices, Inc.",504.94,512.84,-0.015404
 21/12/2026,AMZN,"Amazon.com, Inc.",269.62,264.38,0.01982
 21/12/2026,ANET,"Arista Networks, Inc.",230.67,226.2,0.019761
+21/12/2026,ANT,"Anthropic, PBC",148.5,155.07,-0.042368
 21/12/2026,ASML,ASML Holding N.V. - New York Re,1408.5601,1434.4301,-0.018035
 21/12/2026,ASTS,"AST SpaceMobile, Inc.",32.83,28.12,0.167496
 21/12/2026,BABA,Alibaba Group Holding Limited,84.72,83.64,0.012912
@@ -4274,6 +4295,7 @@ Date,Symbol,Name,Price,Prev Close,Change %
 22/12/2026,AMD,"Advanced Micro Devices, Inc.",475.64,504.94,-0.058027
 22/12/2026,AMZN,"Amazon.com, Inc.",272.83,269.62,0.011906
 22/12/2026,ANET,"Arista Networks, Inc.",226.3,230.67,-0.018945
+22/12/2026,ANT,"Anthropic, PBC",137.85,148.5,-0.071717
 22/12/2026,ASML,ASML Holding N.V. - New York Re,1350.0,1408.5601,-0.041574
 22/12/2026,ASTS,"AST SpaceMobile, Inc.",30.12,32.83,-0.082546
 22/12/2026,BABA,Alibaba Group Holding Limited,84.65,84.72,-0.000826
@@ -4309,6 +4331,7 @@ Date,Symbol,Name,Price,Prev Close,Change %
 23/12/2026,AMD,"Advanced Micro Devices, Inc.",487.62,475.64,0.025187
 23/12/2026,AMZN,"Amazon.com, Inc.",273.24,272.83,0.001503
 23/12/2026,ANET,"Arista Networks, Inc.",231.83,226.3,0.024437
+23/12/2026,ANT,"Anthropic, PBC",152.91,137.85,0.109249
 23/12/2026,ASML,ASML Holding N.V. - New York Re,1365.01,1350.0,0.011119
 23/12/2026,ASTS,"AST SpaceMobile, Inc.",28.56,30.12,-0.051793
 23/12/2026,BABA,Alibaba Group Holding Limited,85.12,84.65,0.005552
@@ -4344,6 +4367,7 @@ Date,Symbol,Name,Price,Prev Close,Change %
 24/12/2026,AMD,"Advanced Micro Devices, Inc.",481.1,487.62,-0.013371
 24/12/2026,AMZN,"Amazon.com, Inc.",274.21,273.24,0.00355
 24/12/2026,ANET,"Arista Networks, Inc.",234.54,231.83,0.01169
+24/12/2026,ANT,"Anthropic, PBC",157.05,152.91,0.027075
 24/12/2026,ASML,ASML Holding N.V. - New York Re,1344.54,1365.01,-0.014996
 24/12/2026,ASTS,"AST SpaceMobile, Inc.",27.83,28.56,-0.02556
 24/12/2026,BABA,Alibaba Group Holding Limited,85.29,85.12,0.001997
@@ -4379,6 +4403,7 @@ Date,Symbol,Name,Price,Prev Close,Change %
 28/12/2026,AMD,"Advanced Micro Devices, Inc.",484.13,481.1,0.006298
 28/12/2026,AMZN,"Amazon.com, Inc.",274.04,274.21,-0.00062
 28/12/2026,ANET,"Arista Networks, Inc.",234.69,234.54,0.00064
+28/12/2026,ANT,"Anthropic, PBC",154.16,157.05,-0.018402
 28/12/2026,ASML,ASML Holding N.V. - New York Re,1402.11,1344.54,0.042818
 28/12/2026,ASTS,"AST SpaceMobile, Inc.",26.5,27.83,-0.04779
 28/12/2026,BABA,Alibaba Group Holding Limited,83.26,85.29,-0.023801
