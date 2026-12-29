@@ -35,7 +35,7 @@ SYMBOLS = [
     "BRLT", "UEC", "SMR", "QBTS", "RGTI", "IONQ", "O", "NBIS", "OKLO", "CCJ",
     "ANET", "NVDA", "AMD", "ABBV", "AAPL", "TSM", "GOOGL", "V", "MSFT", "META",
     "BABA", "AMZN", "ASML", "ASTS", "BRK.B", "ENS", "INTC", "MRVL", "MELI",
-    "PLTR", "PEP", "SOFI", "TSLA", "KO", "UNH",
+    "PLTR", "ANT", "PEP", "SOFI", "TSLA", "KO", "UNH",
 ]
 
 CSV_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "prices.csv")
@@ -65,7 +65,8 @@ def fetch_history_clean(ticker):
     for attempt in range(1, RETRY_ATTEMPTS + 1):
         try:
             t = yf.Ticker(ticker)
-            hist = t.history(period=LOOKBACK_PERIOD).dropna(subset=["Close"])
+            # Η ANT μπήκε στο χρηματιστήριο 19/11/2026: 3mo για να πιαστεί όλο το ιστορικό της
+            hist = t.history(period="3mo" if ticker == "ANT" else LOOKBACK_PERIOD).dropna(subset=["Close"])
             if not hist.empty and len(hist) >= 2:
                 return t, hist
             last_error = "ανεπαρκή δεδομένα (μετά την αφαίρεση ημιτελών γραμμών)"
