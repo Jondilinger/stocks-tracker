@@ -1,32 +1,17 @@
 """
-Τρέχει μέσα στο GitHub Actions κάθε μέρα.
-Τραβάει τιμές μετοχών από το yfinance και προσθέτει γραμμές στο prices.csv.
+Τρέχει μέσα στο GitHub Actions. Σε κάθε εκτέλεση ξανακατεβάζει όλο το ιστορικό
+από την START_DATE και ξαναγράφει το prices.csv, ώστε κάθε λάθος να διορθώνεται.
 
---- REWRITE (05/08/2026) — self-healing backfill ---
-Η παλιά λογική έλεγχε ΜΟΝΟ "τη σημερινή συνεδρίαση": έπαιρνε το
-session_date από το ΠΡΩΤΟ σύμβολο της λίστας (BRLT) και, αν αυτή η
-ημερομηνία υπήρχε ήδη στο CSV, έκανε return αμέσως — για ΟΛΑ τα
-σύμβολα. Αν το BRLT (μικρή/ασταθής μετοχή) είχε ημιτελές ιστορικό
-εκείνη τη μέρα (halt, χαμηλή ρευστότητα, καθυστέρηση στο yfinance),
-το script νόμιζε ότι δεν υπήρχε νέα μέρα και σταματούσε — ενώ τα
-άλλα 34 σύμβολα είχαν κανονικά δεδομένα. Αποτέλεσμα: μόνιμα κενά
-στο prices.csv (π.χ. 24/07, 28/07, 03/08/2026) χωρίς κανένα error —
-το GitHub Actions run εμφανιζόταν "Success".
-
-Τώρα η λογική είναι ανά-σύμβολο και αυτο-επουλωτική:
-  - Για κάθε σύμβολο, τραβάμε ιστορικό ~1 μήνα (αρκετό ώστε ακόμα κι
-    αν έχει χαθεί μια εκτέλεση για μέρες, να καλυφθεί στην επόμενη).
-  - Υπολογίζουμε Prev Close μέσα στο ίδιο ιστορικό (shift), όχι μόνο
-    από την τελευταία μέρα.
-  - Γράφουμε ΜΟΝΟ τις (ημερομηνία, σύμβολο) γραμμές που ΔΕΝ υπάρχουν
-    ήδη στο CSV — ανεξάρτητα από το τι συνέβη σε άλλα σύμβολα.
-  - Έτσι μια κολλημένη/ημιτελής μετοχή δεν μπλοκάρει πια τις άλλες,
-    και ένα χαμένο run διορθώνεται μόνο του στο επόμενο επιτυχημένο.
+- Γράφονται μόνο ΚΛΕΙΣΜΕΝΕΣ συνεδριάσεις (ποτέ η σημερινή πριν κλείσει η αγορά).
+- auto_adjust=False: οι τιμές δεν αλλάζουν αναδρομικά μετά από κάθε μέρισμα.
+- Αν μια μετοχή αποτύχει, κρατάει τις παλιές της γραμμές.
 """
 
 import csv
 import os
 import time
+from datetime import datetime, timedelta
+from zoneinfo import ZoneInfo
 
 import pandas as pd
 import yfinance as yf
@@ -39,37 +24,42 @@ SYMBOLS = [
 ]
 
 CSV_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "prices.csv")
+FIELDS = ["Date", "Symbol", "Name", "Price", "Prev Close", "Change %"]
+START_DATE = datetime(2026, 6, 30).date()   # πρώτη ημέρα του αρχείου σου
 
 RETRY_ATTEMPTS = 3
 RETRY_DELAY_SECONDS = 5
 
-# Πόσο πίσω κοιτάμε ανά εκτέλεση. Αρκετό ώστε να καλύψει ακόμα και
-# αρκετές συνεχόμενες χαμένες εκτελέσεις (π.χ. διακοπές, tokens κλπ.).
-LOOKBACK_PERIOD = "1mo"
+
+def last_closed_day(now=None):
+    """Τελευταία ημέρα (ώρα Νέας Υόρκης) της οποίας το κλείσιμο είναι οριστικό."""
+    now = now or datetime.now(ZoneInfo("America/New_York"))
+    # η αγορά κλείνει 16:00, αφήνουμε περιθώριο μέχρι τις 17:00
+    return now.date() if now.hour >= 17 else now.date() - timedelta(days=1)
 
 
-def load_existing_pairs():
-    """Επιστρέφει set από (Date, Symbol) tuples που υπάρχουν ήδη στο CSV."""
+def to_date(text):
+    return datetime.strptime(text, "%d/%m/%Y").date()
+
+
+def load_rows():
     if not os.path.exists(CSV_PATH):
-        return set(), []
-    with open(CSV_PATH, newline="", encoding="utf-8") as f:
-        reader = csv.DictReader(f)
-        rows = list(reader)
-    pairs = {(r["Date"], r["Symbol"]) for r in rows}
-    return pairs, rows
+        return []
+    with open(CSV_PATH, newline="", encoding="utf-8-sig") as f:
+        return list(csv.DictReader(f))
 
 
-def fetch_history_clean(ticker):
-    """t.history() με retry, dropna στο Close ώστε να μη μείνουν ημιτελείς/κενές γραμμές."""
+def fetch_history(ticker):
+    """Κλεισίματα λίγο πριν την START_DATE (για το Prev Close) έως σήμερα."""
     last_error = None
     for attempt in range(1, RETRY_ATTEMPTS + 1):
         try:
             t = yf.Ticker(ticker)
-            # Η ANT μπήκε στο χρηματιστήριο 19/11/2026: 3mo για να πιαστεί όλο το ιστορικό της
-            hist = t.history(period="3mo" if ticker == "ANT" else LOOKBACK_PERIOD).dropna(subset=["Close"])
-            if not hist.empty and len(hist) >= 2:
-                return t, hist
-            last_error = "ανεπαρκή δεδομένα (μετά την αφαίρεση ημιτελών γραμμών)"
+            start = START_DATE - timedelta(days=10)
+            close = t.history(start=start.isoformat(), auto_adjust=False)["Close"].dropna()
+            if len(close) >= 2:
+                return t, close
+            last_error = "ανεπαρκή δεδομένα"
         except Exception as e:
             last_error = f"{type(e).__name__}: {e}"
         if attempt < RETRY_ATTEMPTS:
@@ -78,83 +68,53 @@ def fetch_history_clean(ticker):
 
 
 def fetch_name(t):
-    """t.info με retry — πιο ασταθές/αργό API από το t.history."""
-    for attempt in range(1, RETRY_ATTEMPTS + 1):
-        try:
-            name = t.info.get("shortName", "") or ""
-            if name:
-                return name
-        except Exception:
-            pass
-        if attempt < RETRY_ATTEMPTS:
-            time.sleep(RETRY_DELAY_SECONDS)
-    return ""  # μένει κενό — το dashboard το καλύπτει με fallback στο watchlist.csv
+    try:
+        return t.info.get("shortName", "") or ""
+    except Exception:
+        return ""
 
 
 def main():
-    existing_pairs, existing_rows = load_existing_pairs()
-
-    new_rows = []
-    skipped = []
+    cutoff = last_closed_day()
+    # ό,τι έχει γραφτεί για ημέρα που δεν έχει κλείσει ακόμα, πετιέται
+    rows = {(r["Date"], r["Symbol"]): r for r in load_rows() if to_date(r["Date"]) <= cutoff}
+    names = {r["Symbol"]: r["Name"] for r in rows.values() if r["Name"]}
+    skipped, changed = [], 0
 
     for sym in SYMBOLS:
-        ticker = sym.replace(".", "-")
         try:
-            t, hist = fetch_history_clean(ticker)
+            t, close = fetch_history(sym.replace(".", "-"))
         except Exception as e:
             print(f"Σφάλμα στο {sym}: {e}")
             skipped.append(sym)
             continue
 
-        # Prev Close υπολογισμένο ΜΕΣΑ στο ίδιο ιστορικό (όχι μόνο τελευταία γραμμή)
-        hist = hist.copy()
-        hist["PrevClose"] = hist["Close"].shift(1)
+        name = names.get(sym) or fetch_name(t)
+        previous = close.shift(1)
+        for idx in close.index:
+            day = idx.date()
+            if not (START_DATE <= day <= cutoff) or pd.isna(previous[idx]):
+                continue
+            price, prev = round(float(close[idx]), 4), round(float(previous[idx]), 4)
+            row = {
+                "Date": day.strftime("%d/%m/%Y"), "Symbol": sym, "Name": name,
+                "Price": price, "Prev Close": prev,
+                "Change %": round((price - prev) / prev, 6),
+            }
+            key = (row["Date"], sym)
+            old = rows.get(key)
+            if old is None or abs(float(old["Price"]) - price) > 0.005 or abs(float(old["Prev Close"]) - prev) > 0.005:
+                changed += 1
+            rows[key] = row
 
-        # Ποιες μέρες από αυτό το ιστορικό λείπουν ήδη από το CSV για ΑΥΤΟ το σύμβολο
-        missing_dates = [
-            idx for idx in hist.index
-            if (idx.strftime("%d/%m/%Y"), sym) not in existing_pairs
-        ]
-        # Χρειαζόμαστε Prev Close, άρα αγνοούμε την πρώτη γραμμή του window αν δεν έχει
-        missing_dates = [d for d in missing_dates if pd.notna(hist.loc[d, "PrevClose"])]
-
-        if not missing_dates:
-            continue  # όλα ήδη καταγεγραμμένα για αυτό το σύμβολο, κανονικό
-
-        name = fetch_name(t)
-
-        for d in sorted(missing_dates):
-            price = round(float(hist.loc[d, "Close"]), 4)
-            prev_close = round(float(hist.loc[d, "PrevClose"]), 4)
-            change_pct = round((price - prev_close) / prev_close, 6)
-            new_rows.append({
-                "Date": d.strftime("%d/%m/%Y"),
-                "Symbol": sym,
-                "Name": name,
-                "Price": price,
-                "Prev Close": prev_close,
-                "Change %": change_pct,
-            })
-            print(f"  + {sym} {d.strftime('%d/%m/%Y')}: {price} (prev {prev_close})")
-
-    if not new_rows:
-        print("Καμία νέα γραμμή — όλα τα σύμβολα είναι ήδη ενημερωμένα.")
-    else:
-        all_rows = existing_rows + new_rows
-        # Ταξινόμηση χρονολογικά, μετά αλφαβητικά ανά σύμβολο, για καθαρό αρχείο
-        all_rows.sort(key=lambda r: (
-            pd.to_datetime(r["Date"], dayfirst=True), r["Symbol"]
-        ))
-        with open(CSV_PATH, "w", newline="", encoding="utf-8") as f:
-            writer = csv.DictWriter(
-                f, fieldnames=["Date", "Symbol", "Name", "Price", "Prev Close", "Change %"]
-            )
-            writer.writeheader()
-            writer.writerows(all_rows)
-        print(f"\nΠροστέθηκαν {len(new_rows)} νέες γραμμές συνολικά (backfill + σήμερα).")
-
+    ordered = sorted(rows.values(), key=lambda r: (to_date(r["Date"]), r["Symbol"]))
+    with open(CSV_PATH, "w", newline="", encoding="utf-8") as f:
+        writer = csv.DictWriter(f, fieldnames=FIELDS)
+        writer.writeheader()
+        writer.writerows(ordered)
+    print(f"Νέες ή διορθωμένες γραμμές: {changed}. Σύνολο: {len(ordered)}.")
     if skipped:
-        print(f"⚠️  Παραλείφθηκαν {len(skipped)} σύμβολα (θα ξαναδοκιμαστούν στην επόμενη εκτέλεση): {', '.join(skipped)}")
+        print(f"⚠️  Δεν ενημερώθηκαν (κρατήθηκαν τα παλιά): {', '.join(skipped)}")
 
 
 if __name__ == "__main__":
