@@ -42,6 +42,14 @@ def to_date(text):
     return datetime.strptime(text, "%d/%m/%Y").date()
 
 
+def differs(old_text, new_value):
+    """True αν η παλιά τιμή λείπει, δεν διαβάζεται ή διαφέρει από τη νέα."""
+    try:
+        return abs(float(old_text) - new_value) > 0.005
+    except (TypeError, ValueError):
+        return True
+
+
 def load_rows():
     if not os.path.exists(CSV_PATH):
         return []
@@ -103,7 +111,7 @@ def main():
             }
             key = (row["Date"], sym)
             old = rows.get(key)
-            if old is None or abs(float(old["Price"]) - price) > 0.005 or abs(float(old["Prev Close"]) - prev) > 0.005:
+            if old is None or differs(old["Price"], price) or differs(old["Prev Close"], prev):
                 changed += 1
             rows[key] = row
 
